@@ -14,9 +14,9 @@ for (const key of ['STRIPE_SECRET_KEY', 'STRIPE_PUBLISHABLE_KEY', 'STRIPE_WEBHOO
 }
 
 const { createApp } = await import('../server.js');
-const server = createApp().listen(0, '127.0.0.1');
+const server = createApp().listen(0, '0.0.0.0');
 await once(server, 'listening');
-const base = `http://127.0.0.1:${server.address().port}`;
+const base = `http://${server.address().address}:${server.address().port}`;
 
 test.after(() => {
   server.close();
