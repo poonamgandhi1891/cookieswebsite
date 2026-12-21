@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CakeCart — Bakery admin</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="/admin.css" />
+</head>
+<body class="admin-body">
+  <header class="topbar admin-top">
+    <a class="brand" href="/" aria-label="Back to store">
+      <span class="brand-mark" aria-hidden="true">🎂</span>
+      <span class="brand-text">
+        <strong>CakeCart Admin</strong>
+        <small>Menu, orders &amp; payments</small>
+      </span>
+    </a>
+    <nav class="admin-tabs" id="tabs" aria-label="Admin sections" hidden>
+      <button type="button" class="tab-btn" data-tab="products">Menu items</button>
+      <button type="button" class="tab-btn" data-tab="orders">Orders</button>
+      <button type="button" class="tab-btn" data-tab="overview">Overview</button>
+    </nav>
+    <div class="admin-top-actions">
+      <a class="admin-link" href="/">Storefront ↗</a>
+      <button type="button" class="btn btn-ghost btn-sm" id="logoutBtn" hidden>Sign out</button>
+    </div>
+  </header>
+
+  <main class="page admin-page">
+    <section id="loginView" class="login-card" aria-labelledby="loginTitle">
+      <h1 id="loginTitle">Sign in to the bakery admin</h1>
+      <p class="muted">Manage items &amp; prices, see incoming orders and update delivery status.</p>
+      <form id="loginForm" novalidate>
+        <label class="field">
+          <span>Admin password</span>
+          <input id="loginPassword" type="password" autocomplete="current-password" placeholder="Enter admin password" required />
+        </label>
+        <div class="notice bad" id="loginError" hidden></div>
+        <button type="submit" class="btn btn-green btn-block">Sign in</button>
+      </form>
+      <p class="muted small">Set <code>ADMIN_PASSWORD</code> in Settings → Environment variables to change the password. Until then the default password is <code>admin123</code>.</p>
+    </section>
+
+    <section id="appView" hidden>
+      <div id="notice" class="notice" hidden></div>
+      <div id="panel" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <script src="/admin.js" type="module"></script>
+</body>
+</html>
