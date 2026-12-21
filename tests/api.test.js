@@ -324,8 +324,9 @@ test('admin sees orders, updates delivery status and stats reflect paid orders',
 
   const stats = await call('/api/admin/stats', { token: adminToken });
   assert.equal(stats.status, 200);
-  assert.ok(stats.data.paidOrders >= 2);
-  assert.ok(stats.data.revenue > 0);
+  // Exactly one order in this suite reaches the "paid" state (the demo-order test).
+  assert.equal(stats.data.paidOrders, 1);
+  assert.ok(stats.data.revenue >= 1398, 'revenue counts the paid order total');
   assert.equal(stats.data.products, (await call('/api/admin/products', { token: adminToken })).data.products.length);
 });
 

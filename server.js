@@ -144,7 +144,10 @@ export function createApp() {
         (method === 'paytm' && config.paytm.configured) ||
         ((method === 'card' || method === 'google_pay') && config.stripe.configured);
       if (!methodAvailable) {
-        if (store.PAYMENT_METHODS.includes(method) && method !== 'demo' && !config.demo) {
+        const gatewayMissing =
+          (method === 'paytm' && !config.paytm.configured) ||
+          ((method === 'card' || method === 'google_pay') && !config.stripe.configured);
+        if (gatewayMissing) {
           res.status(503).json({
             error: method === 'paytm'
               ? 'Paytm is not configured yet. Add PAYTM_MID, PAYTM_MERCHANT_KEY and PAYTM_WEBSITE in the environment.'

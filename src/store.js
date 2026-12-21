@@ -188,6 +188,12 @@ export function updateProduct(id, patch) {
   const product = getProduct(id);
   if (!product) return null;
   const value = validateProduct(patch, { partial: true });
+  // On a partial update the untouched half of the price pair comes from the
+  // stored product, so validate the pair as it will look after the update.
+  const nextPrice = value.price !== undefined ? value.price : product.price;
+  if (value.mrp !== undefined && value.mrp < nextPrice) {
+    throw new ValidationError({ mrp: 'MRP cannot be lower than the selling price' });
+  }
   if (value.price !== undefined && value.mrp === undefined && patch.mrp === undefined) {
     if (value.price > product.mrp) value.mrp = value.price;
   }
