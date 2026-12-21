@@ -16,6 +16,10 @@
 
 * { box-sizing: border-box; }
 
+/* Component display rules (.overlay, .cart-bar, .toast) must never defeat the
+   hidden attribute, or a hidden overlay keeps intercepting pointer events. */
+[hidden] { display: none !important; }
+
 html, body {
   margin: 0;
   padding: 0;
