@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CakeCart — Cakes & Cookies delivered in minutes</title>
+  <meta name="description" content="Order fresh cakes, cookies, cupcakes and brownies online. Fast delivery, pay with Google Pay, credit card or Paytm." />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="CakeCart home">
+      <span class="brand-mark" aria-hidden="true">🎂</span>
+      <span class="brand-text">
+        <strong id="brandName">CakeCart</strong>
+        <small id="brandTagline">Cakes &amp; cookies in minutes</small>
+      </span>
+    </a>
+
+    <div class="eta-pill" aria-label="Delivery estimate">
+      <span class="bolt" aria-hidden="true">⚡</span>
+      <span>Delivery in <b id="etaMinutes">18</b> mins</span>
+    </div>
+
+    <label class="search" for="searchInput">
+      <span class="search-icon" aria-hidden="true">🔍</span>
+      <input id="searchInput" type="search" placeholder="Search cakes, cookies, brownies…" autocomplete="off" aria-label="Search products" />
+    </label>
+
+    <a class="admin-link" href="/admin">Admin</a>
+  </header>
+
+  <main class="page">
+    <section class="hero" aria-label="Offers">
+      <div class="hero-copy">
+        <p class="hero-kicker">Freshly baked every morning</p>
+        <h1>Cakes &amp; cookies,<br />delivered in 18 minutes</h1>
+        <p class="hero-sub">Order from our bakery in a few taps. Free delivery on orders above <span id="freeAbove">₹499</span>.</p>
+        <div class="hero-pills">
+          <span>🎂 100% eggless options</span>
+          <span>🍪 Baked same day</span>
+          <span>💳 UPI, Cards, Google Pay, Paytm</span>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <span class="float f1">🍰</span>
+        <span class="float f2">🍪</span>
+        <span class="float f3">🧁</span>
+        <span class="float f4">🍫</span>
+      </div>
+    </section>
+
+    <nav class="chips" id="categoryChips" aria-label="Categories"></nav>
+
+    <section aria-labelledby="catalogTitle">
+      <div class="section-head">
+        <h2 id="catalogTitle">All bakes</h2>
+        <span id="productCount" class="muted"></span>
+      </div>
+      <div class="grid" id="productGrid" aria-live="polite"></div>
+      <div class="empty" id="emptyState" hidden>
+        <p class="empty-emoji" aria-hidden="true">🍪</p>
+        <h3>Nothing here yet</h3>
+        <p class="muted">Try another category or search for something sweeter.</p>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p><strong>CakeCart</strong> · Bakery quick-commerce demo · Payments: Google Pay, Credit/Debit Card &amp; Paytm</p>
+      <p class="muted">Prices in INR. <a href="/admin">Bakery admin</a></p>
+    </footer>
+  </main>
+
+  <div class="cart-bar" id="cartBar" hidden>
+    <div class="cart-bar-info">
+      <span class="cart-bar-count" id="cartBarCount">0 items</span>
+      <span class="cart-bar-total" id="cartBarTotal">₹0</span>
+      <span class="cart-bar-eta">Delivery in <b id="etaMinutes2">18</b> mins</span>
+    </div>
+    <button class="btn btn-green" id="openCartBtn" type="button">View cart</button>
+  </div>
+
+  <div class="overlay" id="overlay" hidden>
+    <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+      <div class="sheet-head">
+        <button class="icon-btn" id="sheetBack" type="button" aria-label="Back" hidden>←</button>
+        <h2 id="sheetTitle">Your cart</h2>
+        <button class="icon-btn" id="sheetClose" type="button" aria-label="Close">✕</button>
+      </div>
+      <div class="sheet-body" id="sheetBody"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="/app.js" type="module"></script>
+</body>
+</html>
