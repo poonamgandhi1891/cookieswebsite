@@ -1,0 +1,21 @@
+{
+  "name": "cake-cart",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Blinkit-style cakes and cookies ordering platform with admin backend and Stripe/Paytm payments",
+  "type": "module",
+  "main": "server.js",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "build": "node scripts/check.js",
+    "test": "node --test tests/"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "paytmchecksum": "^1.5.0",
+    "stripe": "^18.0.0"
+  }
+}
